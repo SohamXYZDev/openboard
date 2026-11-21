@@ -84,6 +84,16 @@
     const filterExcludeActive = document.getElementById('filter-exclude-active');
     const matchingCountText = document.getElementById('matching-count-text');
 
+    // Desktop Domain Multi-Select Dropdown
+    const desktopDomainMultiselect = document.getElementById('desktop-domain-multiselect');
+    const desktopDomainTrigger = document.getElementById('desktop-domain-trigger');
+    const desktopDomainLabel = document.getElementById('desktop-domain-label');
+    const desktopDomainBadge = document.getElementById('desktop-domain-badge');
+    const desktopDomainDropdown = document.getElementById('desktop-domain-dropdown');
+    const desktopDomainOptions = document.getElementById('desktop-domain-options');
+    const btnDomainSelectAll = document.getElementById('btn-domain-select-all');
+    const btnDomainClearAll = document.getElementById('btn-domain-clear-all');
+
     // Mobile Filter Drawer
     const mobileFilterDrawer = document.getElementById('mobile-filter-drawer');
     const btnCloseDrawer = document.getElementById('btn-close-drawer');
@@ -93,6 +103,17 @@
     const mobileFilterFormat = document.getElementById('mobile-filter-format');
     const mobileFilterDomain = document.getElementById('mobile-filter-domain');
     const mobileFilterExcludeActive = document.getElementById('mobile-filter-exclude-active');
+
+    // Mobile Drawer Multi-Select Domain Chips
+    const mobileDomainChipsContainer = document.getElementById('mobile-domain-chips-container');
+    const btnMobileDomainAll = document.getElementById('btn-mobile-domain-all');
+    const btnMobileDomainClear = document.getElementById('btn-mobile-domain-clear');
+
+    // Custom Test Domain Pills
+    const customTestDomainPills = document.getElementById('custom-test-domain-pills');
+    const btnCustomDomainAll = document.getElementById('btn-custom-domain-all');
+    const btnCustomDomainClear = document.getElementById('btn-custom-domain-clear');
+    const customTestSubject = document.getElementById('custom-test-subject');
 
     // Views
     const loadingState = document.getElementById('loading-state');
@@ -343,37 +364,195 @@
         }, 1000);
     }
 
-    // --- Domain Filter Population ---
-    function populateDomainDropdowns() {
-        const targets = [filterDomain, mobileFilterDomain].filter(Boolean);
+    // Forward declaration for custom test pill rendering
+    let renderCustomDomainPills = null;
 
-        let domainsToShow = [];
-        if (filters.subject === 'rw') {
-            domainsToShow = domainData.rw || [];
-        } else if (filters.subject === 'math') {
-            domainsToShow = domainData.math || [];
-        } else {
-            if (domainData.rw) domainsToShow.push(...domainData.rw);
-            if (domainData.math) domainsToShow.push(...domainData.math);
+    // --- Domain Filter Helpers & Multi-Select Population ---
+    function getAvailableDomains(subject = filters.subject) {
+        if (subject === 'rw') return domainData.rw || [];
+        if (subject === 'math') return domainData.math || [];
+        const combined = [];
+        if (domainData.rw) combined.push(...domainData.rw);
+        if (domainData.math) combined.push(...domainData.math);
+        return combined;
+    }
+
+    function getSelectedDomains() {
+        const available = getAvailableDomains(filters.subject);
+        const availCodes = available.map(d => d.code);
+        if (!filters.domain || filters.domain === 'all') {
+            return availCodes;
+        }
+        const parsed = filters.domain.split(',').map(s => s.trim()).filter(Boolean);
+        const valid = parsed.filter(c => availCodes.includes(c));
+        return valid.length > 0 ? valid : availCodes;
+    }
+
+    function updateMultiSelectDisplay() {
+        const available = getAvailableDomains(filters.subject);
+        const availCodes = available.map(d => d.code);
+        const selected = getSelectedDomains();
+        const isAll = (!filters.domain || filters.domain === 'all' || selected.length === availCodes.length);
+
+        // Update Desktop Trigger Label & Badge
+        if (desktopDomainLabel) {
+            if (isAll) {
+                desktopDomainLabel.textContent = 'All Domains';
+            } else if (selected.length === 1) {
+                const found = available.find(d => d.code === selected[0]);
+                desktopDomainLabel.textContent = found ? found.name : selected[0];
+            } else {
+                desktopDomainLabel.textContent = `${selected.length} Domains (${selected.join(', ')})`;
+            }
+        }
+        if (desktopDomainBadge) {
+            if (isAll || selected.length === 0) {
+                desktopDomainBadge.classList.add('hidden');
+            } else {
+                desktopDomainBadge.textContent = selected.length;
+                desktopDomainBadge.classList.remove('hidden');
+            }
         }
 
+        // Update Desktop Checkboxes & Items
+        if (desktopDomainOptions) {
+            const checkboxes = desktopDomainOptions.querySelectorAll('.multiselect-checkbox');
+            checkboxes.forEach(cb => {
+                cb.checked = isAll || selected.includes(cb.value);
+            });
+            const items = desktopDomainOptions.querySelectorAll('.multiselect-item');
+            items.forEach(item => {
+                const code = item.dataset.code;
+                item.classList.toggle('active', isAll || selected.includes(code));
+            });
+        }
+
+        // Update Mobile Drawer Chips
+        if (mobileDomainChipsContainer) {
+            const chips = mobileDomainChipsContainer.querySelectorAll('.mobile-domain-chip');
+            chips.forEach(chip => {
+                const code = chip.dataset.code;
+                chip.classList.toggle('active', isAll || selected.includes(code));
+            });
+        }
+
+        // Sync hidden fallback select elements
+        if (filterDomain) filterDomain.value = filters.domain || 'all';
+        if (mobileFilterDomain) mobileFilterDomain.value = filters.domain || 'all';
+    }
+
+    function setSelectedDomains(codes, triggerFetch = true) {
+        const available = getAvailableDomains(filters.subject);
+        const availCodes = available.map(d => d.code);
+        const validCodes = (codes || []).filter(c => availCodes.includes(c));
+
+        if (validCodes.length === 0 || validCodes.length === availCodes.length) {
+            filters.domain = 'all';
+        } else {
+            filters.domain = validCodes.join(',');
+        }
+
+        updateMultiSelectDisplay();
+        saveFilterPrefs();
+
+        if (triggerFetch) {
+            loadNextQuestion();
+        }
+    }
+
+    function populateDomainDropdowns() {
+        const available = getAvailableDomains(filters.subject);
+        const availCodes = available.map(d => d.code);
+
+        // Sanitize current filter
+        if (filters.domain && filters.domain !== 'all') {
+            const currentCodes = filters.domain.split(',').map(s => s.trim()).filter(Boolean);
+            const valid = currentCodes.filter(c => availCodes.includes(c));
+            if (valid.length === 0) {
+                filters.domain = 'all';
+            } else if (valid.length < currentCodes.length) {
+                filters.domain = valid.join(',');
+            }
+        }
+
+        // 1. Populate Desktop Multi-Select Dropdown Options
+        if (desktopDomainOptions) {
+            desktopDomainOptions.innerHTML = '';
+            available.forEach(d => {
+                const item = document.createElement('div');
+                item.className = 'multiselect-item';
+                item.dataset.code = d.code;
+                item.innerHTML = `
+                    <input type="checkbox" value="${d.code}" class="multiselect-checkbox">
+                    <span class="multiselect-item-name">${d.name}</span>
+                    <span class="multiselect-item-code">${d.code}</span>
+                `;
+                item.addEventListener('click', (e) => {
+                    if (e.target.tagName.toLowerCase() === 'input') {
+                        e.stopPropagation();
+                    } else {
+                        e.preventDefault();
+                        const cb = item.querySelector('.multiselect-checkbox');
+                        if (cb) cb.checked = !cb.checked;
+                    }
+
+                    const allCbs = desktopDomainOptions.querySelectorAll('.multiselect-checkbox');
+                    const checkedCodes = Array.from(allCbs).filter(c => c.checked).map(c => c.value);
+
+                    if (checkedCodes.length === 0) {
+                        if (desktopDomainLabel) desktopDomainLabel.textContent = 'None selected (pick below)';
+                        if (desktopDomainBadge) desktopDomainBadge.classList.add('hidden');
+                        allCbs.forEach(c => c.closest('.multiselect-item')?.classList.remove('active'));
+                    } else if (checkedCodes.length === available.length) {
+                        setSelectedDomains(available.map(x => x.code), true);
+                    } else {
+                        setSelectedDomains(checkedCodes, true);
+                    }
+                });
+                desktopDomainOptions.appendChild(item);
+            });
+        }
+
+        // 2. Populate Mobile Filter Drawer Chips
+        if (mobileDomainChipsContainer) {
+            mobileDomainChipsContainer.innerHTML = '';
+            available.forEach(d => {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'mobile-domain-chip';
+                chip.dataset.code = d.code;
+                chip.innerHTML = `
+                    <span class="chip-chk">✓</span>
+                    <span class="chip-name">${d.name}</span>
+                    <span class="chip-code">${d.code}</span>
+                `;
+                chip.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    chip.classList.toggle('active');
+                });
+                mobileDomainChipsContainer.appendChild(chip);
+            });
+        }
+
+        // 3. Fallback select elements
+        const targets = [filterDomain, mobileFilterDomain].filter(Boolean);
         targets.forEach(selectEl => {
-            const curVal = selectEl.value;
             selectEl.innerHTML = '<option value="all">All Domains</option>';
-            domainsToShow.forEach(d => {
+            available.forEach(d => {
                 const opt = document.createElement('option');
                 opt.value = d.code;
-                opt.textContent = d.name;
+                opt.textContent = `${d.name} (${d.code})`;
                 selectEl.appendChild(opt);
             });
-
-            if (domainsToShow.some(d => d.code === curVal)) {
-                selectEl.value = curVal;
-            } else {
-                selectEl.value = 'all';
-                filters.domain = 'all';
-            }
+            selectEl.value = filters.domain || 'all';
         });
+
+        // 4. Update custom test pills if available
+        if (typeof renderCustomDomainPills === 'function') {
+            renderCustomDomainPills();
+        }
+
+        updateMultiSelectDisplay();
     }
 
     // --- MathJax Typesetting Helper ---
@@ -1603,8 +1782,80 @@
         filterDomain.addEventListener('change', () => {
             filters.domain = filterDomain.value;
             if (mobileFilterDomain) mobileFilterDomain.value = filters.domain;
+            updateMultiSelectDisplay();
             saveFilterPrefs();
             loadNextQuestion();
+        });
+    }
+
+    // Desktop Multi-Select Trigger
+    if (desktopDomainTrigger && desktopDomainMultiselect && desktopDomainDropdown) {
+        desktopDomainTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = desktopDomainMultiselect.classList.contains('open');
+            if (isOpen) {
+                desktopDomainMultiselect.classList.remove('open');
+                desktopDomainDropdown.classList.add('hidden');
+                desktopDomainTrigger.setAttribute('aria-expanded', 'false');
+            } else {
+                desktopDomainMultiselect.classList.add('open');
+                desktopDomainDropdown.classList.remove('hidden');
+                desktopDomainTrigger.setAttribute('aria-expanded', 'true');
+            }
+        });
+    }
+
+    // Close desktop multiselect dropdown on outside click
+    document.addEventListener('click', (e) => {
+        if (desktopDomainMultiselect && !desktopDomainMultiselect.contains(e.target)) {
+            desktopDomainMultiselect.classList.remove('open');
+            if (desktopDomainDropdown) desktopDomainDropdown.classList.add('hidden');
+            if (desktopDomainTrigger) desktopDomainTrigger.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    // Desktop "Select All"
+    if (btnDomainSelectAll) {
+        btnDomainSelectAll.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const available = getAvailableDomains(filters.subject);
+            if (desktopDomainOptions) {
+                desktopDomainOptions.querySelectorAll('.multiselect-checkbox').forEach(cb => cb.checked = true);
+                desktopDomainOptions.querySelectorAll('.multiselect-item').forEach(it => it.classList.add('active'));
+            }
+            setSelectedDomains(available.map(d => d.code), true);
+        });
+    }
+
+    // Desktop "Clear"
+    if (btnDomainClearAll) {
+        btnDomainClearAll.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (desktopDomainOptions) {
+                desktopDomainOptions.querySelectorAll('.multiselect-checkbox').forEach(cb => cb.checked = false);
+                desktopDomainOptions.querySelectorAll('.multiselect-item').forEach(it => it.classList.remove('active'));
+            }
+            if (desktopDomainLabel) desktopDomainLabel.textContent = 'None selected (pick below)';
+            if (desktopDomainBadge) desktopDomainBadge.classList.add('hidden');
+        });
+    }
+
+    // Mobile Drawer Multi-Select Actions
+    if (btnMobileDomainAll) {
+        btnMobileDomainAll.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (mobileDomainChipsContainer) {
+                mobileDomainChipsContainer.querySelectorAll('.mobile-domain-chip').forEach(c => c.classList.add('active'));
+            }
+        });
+    }
+
+    if (btnMobileDomainClear) {
+        btnMobileDomainClear.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (mobileDomainChipsContainer) {
+                mobileDomainChipsContainer.querySelectorAll('.mobile-domain-chip').forEach(c => c.classList.remove('active'));
+            }
         });
     }
 
@@ -1620,6 +1871,7 @@
     // Mobile Filter Drawer Controls
     if (btnMobileFilters) {
         btnMobileFilters.addEventListener('click', () => {
+            updateMultiSelectDisplay();
             mobileFilterDrawer.classList.remove('hidden');
         });
     }
@@ -1642,18 +1894,32 @@
         btnApplyDrawer.addEventListener('click', () => {
             if (mobileFilterDifficulty) filters.difficulty = mobileFilterDifficulty.value;
             if (mobileFilterFormat) filters.format = mobileFilterFormat.value;
-            if (mobileFilterDomain) filters.domain = mobileFilterDomain.value;
             if (mobileFilterExcludeActive) filters.excludeActive = mobileFilterExcludeActive.checked;
 
             if (filters.format === 'spr' && filters.subject === 'rw') {
                 setSubjectFilter('math');
             }
 
+            // Read active domain chips
+            if (mobileDomainChipsContainer) {
+                const activeChips = mobileDomainChipsContainer.querySelectorAll('.mobile-domain-chip.active');
+                const allChips = mobileDomainChipsContainer.querySelectorAll('.mobile-domain-chip');
+                const chosen = Array.from(activeChips).map(c => c.dataset.code).filter(Boolean);
+                const available = getAvailableDomains(filters.subject);
+                if (chosen.length === 0 || chosen.length === allChips.length) {
+                    filters.domain = 'all';
+                } else {
+                    filters.domain = chosen.join(',');
+                }
+            }
+
             if (filterDifficulty) filterDifficulty.value = filters.difficulty;
             if (filterFormat) filterFormat.value = filters.format;
             if (filterDomain) filterDomain.value = filters.domain;
+            if (mobileFilterDomain) mobileFilterDomain.value = filters.domain;
             if (filterExcludeActive) filterExcludeActive.checked = filters.excludeActive;
 
+            updateMultiSelectDisplay();
             saveFilterPrefs();
             mobileFilterDrawer.classList.add('hidden');
             loadNextQuestion();
@@ -2327,6 +2593,7 @@
         if (options.count !== undefined) url += `&count=${encodeURIComponent(options.count)}`;
         if (options.timeMinutes !== undefined) url += `&timeMinutes=${encodeURIComponent(options.timeMinutes)}`;
         if (options.difficulty) url += `&difficulty=${encodeURIComponent(options.difficulty)}`;
+        if (options.domain) url += `&domain=${encodeURIComponent(options.domain)}`;
 
         try {
             const res = await fetch(url);
@@ -3291,6 +3558,56 @@
             });
         });
 
+        // Custom Test Multi-Select Domain Pills
+        renderCustomDomainPills = function() {
+            if (!customTestDomainPills) return;
+            const chosenSubj = customTestSubject ? customTestSubject.value : 'all';
+            let doms = [];
+            if (chosenSubj === 'rw') doms = domainData.rw || [];
+            else if (chosenSubj === 'math') doms = domainData.math || [];
+            else {
+                if (domainData.rw) doms.push(...domainData.rw);
+                if (domainData.math) doms.push(...domainData.math);
+            }
+
+            customTestDomainPills.innerHTML = '';
+            doms.forEach(d => {
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = 'custom-domain-pill active';
+                pill.dataset.code = d.code;
+                pill.innerHTML = `<span class="pill-dot"></span><span>${d.name} (${d.code})</span>`;
+                pill.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    pill.classList.toggle('active');
+                });
+                customTestDomainPills.appendChild(pill);
+            });
+        };
+
+        if (customTestSubject) {
+            customTestSubject.addEventListener('change', renderCustomDomainPills);
+        }
+
+        if (btnCustomDomainAll) {
+            btnCustomDomainAll.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (customTestDomainPills) {
+                    customTestDomainPills.querySelectorAll('.custom-domain-pill').forEach(p => p.classList.add('active'));
+                }
+            });
+        }
+
+        if (btnCustomDomainClear) {
+            btnCustomDomainClear.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (customTestDomainPills) {
+                    customTestDomainPills.querySelectorAll('.custom-domain-pill').forEach(p => p.classList.remove('active'));
+                }
+            });
+        }
+
+        renderCustomDomainPills();
         updatePacing();
     }
 
@@ -3318,7 +3635,16 @@
             const tRaw = timeInput ? timeInput.value.trim() : '30';
             const t = tRaw !== '' ? Math.max(0, parseInt(tRaw) || 0) : 30;
             const d = document.getElementById('custom-test-diff')?.value || 'all';
-            startPracticeTest('custom', { subject: s, count: c, timeMinutes: t, difficulty: d });
+
+            // Multi-selected domains
+            const activePills = document.querySelectorAll('#custom-test-domain-pills .custom-domain-pill.active');
+            const allPills = document.querySelectorAll('#custom-test-domain-pills .custom-domain-pill');
+            const selectedCodes = Array.from(activePills).map(p => p.dataset.code).filter(Boolean);
+            const domParam = (selectedCodes.length > 0 && selectedCodes.length < allPills.length)
+                ? selectedCodes.join(',')
+                : 'all';
+
+            startPracticeTest('custom', { subject: s, count: c, timeMinutes: t, difficulty: d, domain: domParam });
         }
     }
 

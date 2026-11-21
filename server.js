@@ -364,7 +364,10 @@ app.get(['/api/question/random', '/openboard/sat/api/question/random', '/openboa
             if (!ignoreExclude && excludeSet.has(q.external_id)) return false;
             if (excludeActive === 'true' && q.isLiveItem) return false;
             if (subject && subject !== 'all' && q.subject !== subject) return false;
-            if (difficulty && difficulty !== 'all' && q.difficulty !== difficulty) return false;
+            if (difficulty && difficulty !== 'all') {
+                const diffList = difficulty.split(',').map(s => s.trim()).filter(Boolean);
+                if (diffList.length > 0 && !diffList.includes(q.difficulty)) return false;
+            }
             // Format filtering: SPR (Free Response) is Math only
             if (format === 'spr') {
                 if (q.subject === 'rw') return false;
@@ -373,8 +376,8 @@ app.get(['/api/question/random', '/openboard/sat/api/question/random', '/openboa
                 if (q.type && q.type !== 'mcq') return false;
             }
             if (domain && domain !== 'all') {
-                const domList = domain.split(',');
-                if (!domList.includes(q.domainCode)) return false;
+                const domList = domain.split(',').map(s => s.trim()).filter(Boolean);
+                if (domList.length > 0 && !domList.includes(q.domainCode)) return false;
             }
             return true;
         };
@@ -637,7 +640,7 @@ async function hydrateQuestionMeta(meta) {
 
 app.get(['/api/test/generate', '/openboard/sat/api/test/generate', '/openboard/api/test/generate', '/sat/api/test/generate'], async (req, res) => {
     try {
-        const { preset = 'rw_section', subject, count, timeMinutes, difficulty, excludeActive = 'true' } = req.query;
+        const { preset = 'rw_section', subject, count, timeMinutes, difficulty, domain, excludeActive = 'true' } = req.query;
         const doExcludeActive = excludeActive === 'true';
 
         let pool = questionIndex.filter(q => q && q.external_id);
@@ -824,7 +827,16 @@ app.get(['/api/test/generate', '/openboard/sat/api/test/generate', '/openboard/a
                 customPool = customPool.filter(q => q.subject === testSubject);
             }
             if (difficulty && difficulty !== 'all') {
-                customPool = customPool.filter(q => q.difficulty === difficulty);
+                const diffList = difficulty.split(',').map(d => d.trim()).filter(Boolean);
+                if (diffList.length > 0) {
+                    customPool = customPool.filter(q => diffList.includes(q.difficulty));
+                }
+            }
+            if (domain && domain !== 'all') {
+                const domList = domain.split(',').map(d => d.trim()).filter(Boolean);
+                if (domList.length > 0) {
+                    customPool = customPool.filter(q => domList.includes(q.domainCode));
+                }
             }
             const targetCount = Math.max(1, Math.min(200, parseInt(count) || 20));
             const parsedMinutes = parseInt(timeMinutes);

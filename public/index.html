@@ -240,9 +240,29 @@
                 </select>
             </div>
 
-            <div class="filter-group">
-                <label for="filter-domain">Domain:</label>
-                <select id="filter-domain">
+            <div class="filter-group domain-filter-group">
+                <label>Domain:</label>
+                <div class="custom-multiselect" id="desktop-domain-multiselect">
+                    <button type="button" class="multiselect-trigger" id="desktop-domain-trigger" aria-haspopup="true" aria-expanded="false" title="Click to filter by multiple domains">
+                        <span class="multiselect-label" id="desktop-domain-label">All Domains</span>
+                        <span class="multiselect-badge hidden" id="desktop-domain-badge">0</span>
+                        <span class="multiselect-arrow">▾</span>
+                    </button>
+                    <div class="multiselect-dropdown hidden" id="desktop-domain-dropdown">
+                        <div class="multiselect-header">
+                            <span class="multiselect-title">Filter by Domains</span>
+                            <div class="multiselect-actions">
+                                <button type="button" class="btn-text-action" id="btn-domain-select-all">Select All</button>
+                                <span class="action-sep">•</span>
+                                <button type="button" class="btn-text-action" id="btn-domain-clear-all">Clear</button>
+                            </div>
+                        </div>
+                        <div class="multiselect-options" id="desktop-domain-options">
+                            <!-- Populated dynamically with domain checkboxes -->
+                        </div>
+                    </div>
+                </div>
+                <select id="filter-domain" class="hidden" aria-hidden="true">
                     <option value="all">All Domains</option>
                 </select>
             </div>
@@ -616,8 +636,18 @@
                     </div>
 
                     <div class="drawer-field">
-                        <label class="drawer-label" for="mobile-filter-domain">Domain</label>
-                        <select id="mobile-filter-domain" class="drawer-select">
+                        <div class="drawer-field-header" style="display: flex; justify-content: space-between; align-items: center;">
+                            <label class="drawer-label">Domain(s) <span class="drawer-hint" style="font-weight: 400; font-size: 11px; color: var(--text-3);">(select multiple)</span></label>
+                            <div class="drawer-field-actions" style="display: flex; gap: 8px;">
+                                <button type="button" class="btn-text-action" id="btn-mobile-domain-all" style="font-size: 11px; color: var(--accent-light);">Select All</button>
+                                <span style="color: var(--border-2); font-size: 11px;">•</span>
+                                <button type="button" class="btn-text-action" id="btn-mobile-domain-clear" style="font-size: 11px; color: var(--text-3);">Clear</button>
+                            </div>
+                        </div>
+                        <div class="mobile-domain-chips" id="mobile-domain-chips-container">
+                            <!-- Injected domain chips with checkboxes -->
+                        </div>
+                        <select id="mobile-filter-domain" class="hidden" aria-hidden="true">
                             <option value="all">All Domains</option>
                         </select>
                     </div>
@@ -938,6 +968,19 @@
                                             <option value="M">Medium Only</option>
                                             <option value="H">Hard Only</option>
                                         </select>
+                                    </div>
+                                    <div class="custom-field custom-field-full" id="custom-test-domains-field">
+                                        <div class="custom-field-header">
+                                            <label>Domains to Include:</label>
+                                            <div class="custom-domain-actions" style="display: flex; gap: 8px;">
+                                                <button type="button" class="btn-text-action" id="btn-custom-domain-all" style="font-size: 11px; color: var(--accent-light);">All</button>
+                                                <span style="color: var(--border-2); font-size: 11px;">•</span>
+                                                <button type="button" class="btn-text-action" id="btn-custom-domain-clear" style="font-size: 11px; color: var(--text-3);">Clear</button>
+                                            </div>
+                                        </div>
+                                        <div class="custom-domain-pills" id="custom-test-domain-pills">
+                                            <!-- Dynamically injected multi-select domain pills -->
+                                        </div>
                                     </div>
                                     <div class="custom-field custom-field-full">
                                         <div class="custom-field-header">
