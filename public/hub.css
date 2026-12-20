@@ -232,45 +232,221 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.captures-grid {
+.mini-openboard-grid {
   margin-top: 56px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
 }
 
-.capture-card {
+.mini-ui-card {
+  background-color: #ffffff;
+  border: 1px solid #d4cec0;
+  border-radius: 8px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: transform 0.22s var(--ease-out);
+  justify-content: space-between;
+  gap: 16px;
+  color: #1a1a1a;
 }
 
-.capture-card:hover {
-  transform: translateY(-3px);
+.mini-ui-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 4px;
 }
 
-.capture-frame {
-  aspect-ratio: 4 / 3;
-  background-color: var(--bg);
-  overflow: hidden;
+.mini-ui-pill {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1a1a1a;
+  background-color: #f3efe6;
+  padding: 4px 10px;
+  border-radius: 4px;
 }
 
-.capture-frame img {
+.mini-ui-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a473f;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-ui-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.mini-desmos {
+  background-color: #faf9f6;
+  border: 1px solid #e6e2d8;
+  border-radius: 6px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-desmos-expr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 8px;
+  background-color: #ffffff;
+  border: 1px solid #e6e2d8;
+  border-radius: 4px;
+}
+
+.expr-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.expr-dot--a { background-color: #1d5fbf; }
+.expr-dot--b { background-color: #18bc42; }
+
+.mini-desmos-svg {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s var(--ease-out);
+  height: auto;
+  background-color: #ffffff;
+  border: 1px solid #e6e2d8;
+  border-radius: 4px;
 }
 
-.capture-card:hover .capture-frame img {
-  transform: scale(1.03);
+.mini-q-col,
+.mini-ui-rw {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.capture-label {
+.mini-passage {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background-color: #faf9f6;
+  border-left: 3px solid #1a1a1a;
+  padding: 10px 12px;
+}
+
+.mini-q-stem {
   font-size: 15px;
   font-weight: 800;
-  color: var(--ink);
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+.mini-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-choices--2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mini-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d4cec0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s var(--ease-out), border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.mini-choice span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background-color: #f3efe6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mini-choice:hover {
+  transform: translateY(-1px);
+  border-color: #1a1a1a;
+}
+
+.mini-choice.is-correct {
+  background-color: #e3f7e8;
+  border-color: #18bc42;
+  color: #0b461b;
+}
+
+.mini-choice.is-correct span {
+  background-color: #18bc42;
+  color: #ffffff;
+}
+
+.mini-choice.is-wrong {
+  background-color: #fdeae8;
+  border-color: #ed4b44;
+  color: #7c1814;
+}
+
+.mini-choice.is-wrong span {
+  background-color: #ed4b44;
+  color: #ffffff;
+}
+
+.mini-feedback {
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 8px 10px;
+  border-radius: 4px;
+}
+
+.mini-feedback.is-ok {
+  background-color: #e3f7e8;
+  color: #0b461b;
+}
+
+.mini-feedback.is-bad {
+  background-color: #fdeae8;
+  color: #7c1814;
+}
+
+.mini-ui-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  font-size: 13px;
+  color: #4a473f;
+}
+
+.mini-ui-link {
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.mini-ui-link:hover {
+  text-decoration: underline;
 }
 
 /* Section 2: Exam Chooser — Capabilities at poster scale */
@@ -586,8 +762,8 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .captures-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .mini-openboard-grid {
+    grid-template-columns: 1fr;
   }
 
   .exam-list {
@@ -614,7 +790,8 @@ button:focus-visible {
     font-size: 9.8vw;
   }
 
-  .captures-grid {
+  .mini-ui-split,
+  .mini-choices--2col {
     grid-template-columns: 1fr;
   }
 
