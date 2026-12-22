@@ -271,6 +271,11 @@
         promptPanel.classList.remove('ob-shake');
         void promptPanel.offsetWidth;
         promptPanel.classList.add('ob-shake');
+        promptPanel.addEventListener(
+          'animationend',
+          () => promptPanel.classList.remove('ob-shake'),
+          { once: true }
+        );
       }
 
       if (sheet) {
@@ -331,12 +336,7 @@
         if (cards.length > 0 && !optionsContainer.querySelector('.option-card.correct, .option-card.wrong')) {
           state.graded = false;
           hideSheet();
-          cards.forEach((card, idx) => {
-            if (!card.classList.contains('ob-option-enter')) {
-              card.style.animationDelay = `${idx * 35}ms`;
-              card.classList.add('ob-option-enter');
-            }
-          });
+          if (promptPanel) promptPanel.classList.remove('ob-shake');
         }
         checkGradedState();
       });
