@@ -3,27 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>OpenBoard — Free Official Digital SAT Question Bank (3,770+ Questions)</title>
-    <meta name="description" content="OpenBoard is a free, open-access platform for official Digital SAT prep. Practice 3,770+ official College Board SAT Reading & Writing and Math questions with official Desmos graphing calculator, scratchpad rough pad, and explanations.">
-    <meta name="keywords" content="OpenBoard, SAT question bank, Digital SAT practice, official SAT questions, College Board question bank, free SAT prep, SAT math practice, SAT reading and writing, PSAT practice, Bluebook questions, SAT quizzer">
-    <meta name="author" content="Soham">
+    <title>OpenBoard SAT — Free Digital SAT Question Bank &amp; Practice Exam (3,770+ Questions)</title>
+    <meta name="description" content="OpenBoard SAT is a free, open-access exam engine for Digital SAT prep. Practice 3,770+ official College Board SAT Reading &amp; Writing and Math questions with Desmos graphing calculator, rough pad, and instant explanations.">
+    <meta name="keywords" content="OpenBoard, OpenBoard SAT, OpenBoard exam, Digital SAT practice, official SAT questions, College Board question bank, free SAT prep, SAT math practice, SAT reading and writing">
+    <meta name="author" content="Soham Mitra">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <link rel="canonical" href="https://sohamxyz.com/openboard/sat">
+    <link rel="canonical" href="https://www.sohamxyz.com/openboard/sat">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://sohamxyz.com/openboard/sat">
-    <meta property="og:title" content="OpenBoard — Free Digital SAT Practice Question Bank">
+    <meta property="og:url" content="https://www.sohamxyz.com/openboard/sat">
+    <meta property="og:title" content="OpenBoard SAT — Free Digital SAT Practice Exam &amp; Question Bank">
     <meta property="og:description" content="Practice 3,770+ official College Board SAT questions with instant grading, official Desmos Graphing Calculator, and explanations.">
     <meta property="og:site_name" content="OpenBoard">
-    <meta property="og:image" content="https://sohamxyz.com/assets/sohamxyz.png">
+    <meta property="og:image" content="https://www.sohamxyz.com/openboard/assets/openboard-og.png">
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://sohamxyz.com/openboard/sat">
-    <meta name="twitter:title" content="OpenBoard — Free Digital SAT Practice Question Bank">
+    <meta name="twitter:url" content="https://www.sohamxyz.com/openboard/sat">
+    <meta name="twitter:title" content="OpenBoard SAT — Free Digital SAT Practice Exam &amp; Question Bank">
     <meta name="twitter:description" content="Practice 3,770+ official College Board SAT questions with instant grading, official Desmos Graphing Calculator, and explanations.">
-    <meta name="twitter:image" content="https://sohamxyz.com/assets/sohamxyz.png">
+    <meta name="twitter:image" content="https://www.sohamxyz.com/openboard/assets/openboard-og.png">
 
     <!-- Schema.org JSON-LD Structured Data for Google -->
     <script type="application/ld+json">
@@ -104,6 +104,10 @@
     <!-- MathJax for rendering math formulas and MathML -->
     <script>
         window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
             loader: { load: ['input/mml', 'output/chtml'] },
             chtml: { matchFontHeight: true }
         };
@@ -181,6 +185,10 @@
                     <button type="button" class="test-tool-btn btn-test-eliminator active" id="btn-test-eliminator" title="Option Eliminator (Cross out choices) [Shortcut: E]">
                         <span class="eliminator-symbol"><s>ABC</s></span>
                         <span class="eliminator-text">Eliminate</span>
+                    </button>
+                    <button type="button" class="test-tool-btn btn-test-dont-know" id="btn-test-dont-know" title="Mark this question as Truly Don't Know [Shortcut: D]">
+                        <span class="dont-know-symbol">❓</span>
+                        <span class="dont-know-text" id="test-dont-know-text">Don't Know</span>
                     </button>
                 </div>
 
@@ -329,6 +337,9 @@
             <button class="mobile-test-flag-chip btn-mobile-test-eliminator active" id="btn-mobile-test-eliminator" title="Option Eliminator (Cross out choices)">
                 <span class="eliminator-symbol"><s>ABC</s></span>
             </button>
+            <button class="mobile-test-flag-chip btn-mobile-test-dont-know" id="btn-mobile-test-dont-know" title="Mark as Truly Don't Know">
+                <span>❓</span>
+            </button>
             <div class="mobile-actions">
                 <button class="mobile-icon-btn hidden" id="btn-mobile-test-calc" aria-label="Calculator" title="Desmos Calculator">
                     <span>🧮</span>
@@ -370,7 +381,7 @@
                         <span class="badge badge-format hidden" id="meta-format">✏️ Free Response</span>
                         <span class="badge badge-domain" id="meta-domain">Domain</span>
                         <span class="badge badge-skill" id="meta-skill">Skill</span>
-                        <span class="badge badge-difficulty" id="meta-difficulty">Difficulty</span>
+                        <span class="badge badge-difficulty hidden" id="meta-difficulty" style="display: none !important;">Difficulty</span>
                         <span class="badge badge-practice hidden" id="meta-practice-tag">Practice Test</span>
                     </div>
 
@@ -1196,7 +1207,7 @@
                                         <th>Your Answer</th>
                                         <th>Correct Answer</th>
                                         <th>Domain</th>
-                                        <th>Difficulty</th>
+                                        <th class="col-difficulty" style="display: none !important;">Difficulty</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
