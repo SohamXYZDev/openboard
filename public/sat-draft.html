@@ -117,7 +117,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="sat-draft.css?v=7">
+  <link rel="stylesheet" href="sat-draft.css?v=8">
   <script>
     (function () {
       const origFetch = window.fetch;
@@ -649,7 +649,7 @@
                             </div>
                             <div class="panel-header-actions">
                                 <button type="button" class="panel-switch-btn" id="btn-calc-switch-pad" title="Switch to Rough Pad"> Rough Pad</button>
-                                <button type="button" class="panel-close-btn" id="btn-close-calc" title="Close Calculator"></button>
+                                <button type="button" class="panel-close-btn" id="btn-close-calc" title="Close Calculator" aria-label="Close Calculator">✕</button>
                             </div>
                         </div>
                         <div class="desmos-frame-wrap">
@@ -670,16 +670,16 @@
                             </div>
                             <div class="panel-header-actions">
                                 <button type="button" class="panel-switch-btn hidden" id="btn-pad-switch-calc" title="Switch to Desmos Calculator"> Calculator</button>
-                                <button type="button" class="panel-close-btn" id="btn-close-pad" title="Close Rough Pad"></button>
+                                <button type="button" class="panel-close-btn" id="btn-close-pad" title="Close Rough Pad" aria-label="Close Rough Pad">✕</button>
                             </div>
                         </div>
 
                         <!-- Drawing Toolbar -->
                         <div class="roughpad-toolbar" id="roughpad-draw-toolbar">
                             <div class="tool-group">
-                                <button type="button" class="tool-btn active" id="tool-pen" title="Pen (Fine Line)"></button>
-                                <button type="button" class="tool-btn" id="tool-highlighter" title="Highlighter"></button>
-                                <button type="button" class="tool-btn" id="tool-eraser" title="Eraser"></button>
+                                <button type="button" class="tool-btn active" id="tool-pen" title="Pen (Fine Line)">Pen</button>
+                                <button type="button" class="tool-btn" id="tool-highlighter" title="Highlighter">Highlight</button>
+                                <button type="button" class="tool-btn" id="tool-eraser" title="Eraser">Eraser</button>
                             </div>
                             <div class="color-palette">
                                 <button type="button" class="color-dot active" data-color="#f0f0f5" style="background: #f0f0f5;" title="White"></button>
@@ -854,7 +854,7 @@
             <div class="modal-card">
                 <div class="modal-header">
                     <h3> Saved Questions (<span id="saved-count-modal">0</span>)</h3>
-                    <button class="icon-btn-small" id="btn-close-modal"></button>
+                    <button class="icon-btn-small" id="btn-close-modal" aria-label="Close">✕</button>
                 </div>
                 <div class="modal-body" id="bookmarks-list">
                     <p class="empty-state">No questions saved yet. Click the bookmark icon  on any question to review it later.</p>
@@ -867,7 +867,7 @@
             <div class="modal-card modal-card-wide">
                 <div class="modal-header">
                     <h3> Practice History (<span id="history-total-count">0</span>)</h3>
-                    <button class="icon-btn-small" id="btn-close-history"></button>
+                    <button class="icon-btn-small" id="btn-close-history" aria-label="Close">✕</button>
                 </div>
 
                 <!-- History Summary Bar -->
@@ -926,7 +926,7 @@
             <div class="modal-card" style="max-width: 520px;">
                 <div class="modal-header">
                     <h3> Non-Commercial &amp; Legal Disclaimer</h3>
-                    <button class="icon-btn-small" id="btn-close-disclaimer"></button>
+                    <button class="icon-btn-small" id="btn-close-disclaimer" aria-label="Close">✕</button>
                 </div>
                 <div class="modal-body" style="font-size: 0.88rem; line-height: 1.65; color: var(--text-2); display: flex; flex-direction: column; gap: 12px;">
                     <p>
@@ -965,7 +965,7 @@
                             Test under official Digital SAT conditions: authentic timing, countdown clock, mark for review, question navigator, Desmos calculator, and scaled score diagnostic report.
                         </p>
                     </div>
-                    <button class="icon-btn-small" id="btn-close-launcher"></button>
+                    <button class="icon-btn-small" id="btn-close-launcher" aria-label="Close">✕</button>
                 </div>
 
                 <div class="modal-body test-launcher-body">
@@ -1207,7 +1207,7 @@
                         <h3 id="test-nav-modal-title">Question Navigator</h3>
                         <p style="margin: 2px 0 0 0; font-size: 12px; color: var(--text-3);" id="test-nav-modal-subtitle">Click any number to jump to that question</p>
                     </div>
-                    <button class="icon-btn-small" id="btn-close-nav"></button>
+                    <button class="icon-btn-small" id="btn-close-nav" aria-label="Close">✕</button>
                 </div>
                 <div class="modal-body test-nav-body">
                     <div class="test-nav-legend">
@@ -1237,7 +1237,7 @@
                             Verify your answers before final grading. Once submitted, your answers cannot be modified.
                         </p>
                     </div>
-                    <button class="icon-btn-small" id="btn-close-review"></button>
+                    <button class="icon-btn-small" id="btn-close-review" aria-label="Close">✕</button>
                 </div>
 
                 <div class="modal-body test-review-body">
@@ -1288,7 +1288,7 @@
                             Practice Module Completed
                         </p>
                     </div>
-                    <button class="icon-btn-small" id="btn-close-results"></button>
+                    <button class="icon-btn-small" id="btn-close-results" aria-label="Close">✕</button>
                 </div>
 
                 <div class="modal-body test-results-body">
@@ -1396,7 +1396,7 @@
                         <span>⏱</span>
                         <span>Resume Practice Test</span>
                     </h3>
-                    <button class="icon-btn-small" id="btn-close-resume-modal"></button>
+                    <button class="icon-btn-small" id="btn-close-resume-modal" aria-label="Close">✕</button>
                 </div>
                 <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px; font-size: 14px; color: var(--text-2);">
                     <p style="margin: 0; line-height: 1.5;">
