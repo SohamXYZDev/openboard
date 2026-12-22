@@ -283,6 +283,33 @@ app.post(['/api/history/sync', '/openboard/sat/api/history/sync', '/openboard/ap
     }
 });
 
+// 1.6 Drill Telemetry & Progress Sync
+const DRILL_PROGRESS_FILE = path.join(CACHE_DIR, 'curated_drill_progress.json');
+
+app.post(['/api/test/drill_sync', '/openboard/sat/api/test/drill_sync', '/openboard/api/test/drill_sync', '/sat/api/test/drill_sync'], (req, res) => {
+    try {
+        const payload = req.body || {};
+        payload.lastUpdated = new Date().toISOString();
+        fs.writeFileSync(DRILL_PROGRESS_FILE, JSON.stringify(payload, null, 2));
+        return res.json({ ok: true, timestamp: payload.lastUpdated });
+    } catch (err) {
+        console.error('[Drill Sync Error]', err);
+        return res.status(500).json({ error: 'Failed to sync drill progress' });
+    }
+});
+
+app.get(['/api/test/drill_progress', '/openboard/sat/api/test/drill_progress', '/openboard/api/test/drill_progress', '/sat/api/test/drill_progress'], (req, res) => {
+    try {
+        if (fs.existsSync(DRILL_PROGRESS_FILE)) {
+            const data = JSON.parse(fs.readFileSync(DRILL_PROGRESS_FILE, 'utf8'));
+            return res.json(data);
+        }
+        return res.json({ active: false });
+    } catch (err) {
+        return res.status(500).json({ error: 'Failed to read drill progress' });
+    }
+});
+
 // 2. Client Telemetry
 app.post(['/api/telemetry', '/openboard/sat/api/telemetry', '/openboard/api/telemetry', '/sat/api/telemetry'], (req, res) => {
     const { type, subject, correct, difficulty } = req.body || {};
@@ -391,6 +418,15 @@ app.get(['/api/question/random', '/openboard/sat/api/question/random', '/openboa
 
         if (candidates.length === 0) {
             return res.status(404).json({ error: 'No questions match the selected criteria.' });
+        }
+
+        // Balance Math and Reading & Writing 50/50 when "All SAT" is selected
+        if ((!subject || subject === 'all') && (!domain || domain === 'all') && format !== 'spr') {
+            const mathPool = candidates.filter(q => q.subject === 'math');
+            const rwPool = candidates.filter(q => q.subject === 'rw');
+            if (mathPool.length > 0 && rwPool.length > 0) {
+                candidates = Math.random() < 0.5 ? mathPool : rwPool;
+            }
         }
 
         let detail = null;
@@ -716,7 +752,26 @@ app.get(['/api/test/generate', '/openboard/sat/api/test/generate', '/openboard/a
             return sortOfficialSatList(tagged);
         }
 
-        if (preset === 'rw_section') {
+        if (preset === 'curated_drill' || preset === 'drill_91') {
+            testSubject = 'all';
+            allottedMinutes = 0; // Untimed / self-paced drill by default
+            const parsedMinutes = parseInt(timeMinutes);
+            if (!isNaN(parsedMinutes) && parsedMinutes > 0) {
+                allottedMinutes = parsedMinutes;
+            }
+            title = 'SAT Practice Drill (91 Questions)';
+            const metaFile = path.join(CACHE_DIR, 'drill_91_meta.json');
+            if (fs.existsSync(metaFile)) {
+                selectedMetas = JSON.parse(fs.readFileSync(metaFile, 'utf8'));
+                // Fisher-Yates shuffle to randomize drill question order
+                for (let i = selectedMetas.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const temp = selectedMetas[i];
+                    selectedMetas[i] = selectedMetas[j];
+                    selectedMetas[j] = temp;
+                }
+            }
+        } else if (preset === 'rw_section') {
             testSubject = 'rw';
             allottedMinutes = 64; // 2 x 32 min
             title = 'Digital SAT Reading & Writing Section (Full 54 Questions)';
@@ -939,7 +994,9 @@ app.get(['/api/test/generate', '/openboard/sat/api/test/generate', '/openboard/a
         }
 
         // Strictly guarantee official Digital SAT ordering across all items and modules
-        questions = sortOfficialSatList(questions);
+        if (preset !== 'curated_drill' && preset !== 'drill_91') {
+            questions = sortOfficialSatList(questions);
+        }
 
         // Assign 1-indexed numbers
         questions = questions.map((q, idx) => ({ ...q, index: idx + 1 }));
@@ -973,6 +1030,9 @@ app.get(['/dmca', '/openboard/dmca', '/openboard/sat/dmca', '/sat/dmca'], (req, 
 
 // OpenBoard Selector Hub
 app.get(['/', '/openboard', '/openboard/'], (req, res) => {
+    if (req.query.mode === 'test' || req.query.preset) {
+        return res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    }
     res.sendFile(path.join(__dirname, 'public', 'hub.html'));
 });
 

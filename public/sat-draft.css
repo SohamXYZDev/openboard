@@ -876,12 +876,18 @@ a {
 @media (max-width: 768px) {
   .mobile-top-bar {
     background-color: var(--card);
-    padding: 8px 16px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    overflow-x: auto;
+    gap: 6px;
+    overflow-x: visible;
+  }
+
+  #btn-mobile-eliminator,
+  #btn-mobile-history,
+  #btn-mobile-bookmarks {
+    display: none !important;
   }
 
   .mobile-stats,
