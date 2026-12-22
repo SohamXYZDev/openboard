@@ -298,11 +298,8 @@
           }
         }
         if (sheetSummary) {
-          const rawText = (rationaleContent?.textContent || '').replace(/\s+/g, ' ').trim();
-          const firstSentence = rawText.split(/(?<=[.!?])\s+/)[0] || '';
-          sheetSummary.textContent =
-            firstSentence.slice(0, 150) ||
-            (isCorrect ? 'Nice work. Continue to the next question.' : 'Review the official explanation.');
+          sheetSummary.textContent = '';
+          sheetSummary.classList.add('hidden');
         }
         if (btnContinue) {
           btnContinue.textContent = state.roundCount >= ROUND_SIZE ? 'View Summary' : 'Continue';
