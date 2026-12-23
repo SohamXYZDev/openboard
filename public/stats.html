@@ -1,447 +1,420 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internal Telemetry &amp; Stats — OpenBoard</title>
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #111110;
-            --bg-2: #191917;
-            --surface: #191917;
-            --surface-2: #22221f;
-            --border: #2c2b27;
-            --border-2: #3a3832;
-            --text: #e6e0d2;
-            --text-2: #a8a296;
-            --text-3: #7d786d;
-            --accent: #18bc42;
-            --accent-2: #4ade80;
-            --accent-glow: rgba(24, 188, 66, 0.25);
-            --green: #18bc42;
-            --green-glow: rgba(24, 188, 66, 0.25);
-            --red: #ed4b44;
-            --gold: #f59e0b;
-            --font: 'Cabinet Grotesk', system-ui, sans-serif;
-            --mono: 'JetBrains Mono', monospace;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telemetry &amp; Stats — OpenBoard</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111110;
+      --surface: #191917;
+      --surface-2: #22221f;
+      --border: #2c2b27;
+      --border-strong: #3a3832;
+      --ink: #e6e0d2;
+      --muted: #a8a296;
+      --dim: #7d786d;
+      --accent: #18bc42;
+      --accent-ink: #111110;
+      --danger: #ed4b44;
+      --font: "Cabinet Grotesk", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: var(--font);
-            line-height: 1.6;
-            padding: 32px 20px 60px;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .container {
-            max-width: 1040px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-        }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
 
-        /* Header */
-        .dash-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-            flex-wrap: wrap;
-            gap: 16px;
-        }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-        .dash-title {
-            display: flex;
-            flex-direction: column;
-        }
+    .topbar-left {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
 
-        .dash-title h1 {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 50%, #c4b5fd 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
 
-        .dash-title p {
-            font-size: 13px;
-            color: var(--text-2);
-        }
+    .scope-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-        .dash-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .btn {
-            background: var(--accent);
-            color: #fff;
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            box-shadow: 0 4px 18px var(--accent-glow);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
 
-        .btn-subtle {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text-2);
-            box-shadow: none;
-        }
+    .btn:hover {
+      border-color: var(--muted);
+    }
 
-        .btn-subtle:hover {
-            background: var(--surface-2);
-            color: var(--text);
-        }
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
 
-        /* Metrics Grid */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
 
-        .metric-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            position: relative;
-            overflow: hidden;
-        }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      overflow: hidden;
+    }
 
-        .metric-card:before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            opacity: 0.5;
-        }
+    .kpi-cell {
+      padding: 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
-        .metric-lbl {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-3);
-            font-family: var(--mono);
-            font-weight: 600;
-        }
+    .kpi-cell:last-child {
+      border-right: 0;
+    }
 
-        .metric-val {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--text);
-            font-family: var(--mono);
-            letter-spacing: -0.03em;
-        }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
 
-        .metric-sub {
-            font-size: 12px;
-            color: var(--text-2);
-        }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 30px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
 
-        /* Panels Grid */
-        .panels-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--dim);
+    }
 
-        @media (max-width: 768px) {
-            .panels-grid { grid-template-columns: 1fr; }
-        }
+    .panels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
 
-        .panel-card {
-            background: var(--bg-2);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
-        .panel-title {
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--accent-2);
-            font-family: var(--mono);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* Table & Lists */
-        .stat-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 13.5px;
-        }
+    .panel-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
 
-        .stat-row span strong {
-            font-family: var(--mono);
-            color: var(--accent-2);
-        }
+    .stat-row,
+    .event-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
 
-        .event-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 12.5px;
-        }
+    .stat-row strong {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
 
-        .event-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+    .event-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .badge-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--dim);
+    }
 
-        .badge-dot.correct { background: var(--green); box-shadow: 0 0 8px var(--green-glow); }
-        .badge-dot.wrong { background: var(--red); }
-        .badge-dot.skip { background: var(--gold); }
+    .badge-dot.correct { background-color: var(--accent); }
+    .badge-dot.wrong { background-color: var(--danger); }
 
-        .event-time {
-            font-family: var(--mono);
-            font-size: 11px;
-            color: var(--text-3);
-        }
+    .event-time {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dim);
+    }
 
-        .live-indicator {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
-            color: var(--green);
-            font-family: var(--mono);
-        }
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
 
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--green);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--green-glow);
-            animation: pulse 1.5s infinite;
-        }
+    .legal-note {
+      font-size: 12px;
+      color: var(--dim);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      text-align: center;
+    }
 
-        @keyframes pulse {
-            0% { transform: scale(0.9); opacity: 0.7; }
-            50% { transform: scale(1.2); opacity: 1; }
-            100% { transform: scale(0.9); opacity: 0.7; }
-        }
-    </style>
+    @media (max-width: 820px) {
+      .kpi-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .kpi-cell:nth-child(2) {
+        border-right: 0;
+      }
+
+      .kpi-cell:nth-child(1),
+      .kpi-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .panels-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Top Bar -->
-        <header class="dash-header">
-            <div class="dash-title">
-                <h1>OpenBoard Internal Telemetry</h1>
-                <p>Private telemetry &amp; live drill activity &bull; Built independently by Soham Mitra</p>
-            </div>
-            <div class="dash-actions">
-                <span class="live-indicator"><span class="pulse-dot"></span> Internal Feed</span>
-                <button class="btn btn-subtle" id="btn-refresh">🔄 Refresh</button>
-                <a href="/openboard/sat" class="btn">Practice SAT →</a>
-            </div>
-        </header>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/openboard" class="wordmark">OpenBoard</a>
+      <span class="scope-tag">telemetry / live-feed</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="btn-refresh" class="btn">Refresh</button>
+      <a href="/openboard/sat" class="btn btn-accent">Launch App &rarr;</a>
+    </div>
+  </header>
 
-        <!-- KPI Metrics -->
-        <section class="metrics-grid">
-            <div class="metric-card">
-                <span class="metric-lbl">Unique Visitors</span>
-                <span class="metric-val" id="metric-uniques">0</span>
-                <span class="metric-sub" id="metric-uniques-sub">All-time unique devices</span>
-            </div>
+  <main class="wrap">
+    <section class="kpi-strip" aria-label="Key Metrics">
+      <div class="kpi-cell">
+        <span class="kpi-label">Unique Visitors</span>
+        <span class="kpi-val" id="metric-uniques">0</span>
+        <span class="kpi-sub">Total tracked sessions</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Page Views</span>
+        <span class="kpi-val" id="metric-views">0</span>
+        <span class="kpi-sub" id="metric-today-views">0 visits today</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Questions Answered</span>
+        <span class="kpi-val" id="metric-answers">0</span>
+        <span class="kpi-sub" id="metric-today-answers">0 answered today</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Global Accuracy</span>
+        <span class="kpi-val" id="metric-accuracy">0%</span>
+        <span class="kpi-sub">Across all sections</span>
+      </div>
+    </section>
 
-            <div class="metric-card">
-                <span class="metric-lbl">Total Page Views</span>
-                <span class="metric-val" id="metric-views">0</span>
-                <span class="metric-sub" id="metric-today-views">0 today</span>
-            </div>
-
-            <div class="metric-card">
-                <span class="metric-lbl">Questions Answered</span>
-                <span class="metric-val" id="metric-answers">0</span>
-                <span class="metric-sub" id="metric-today-answers">0 solved today</span>
-            </div>
-
-            <div class="metric-card">
-                <span class="metric-lbl">Global Accuracy</span>
-                <span class="metric-val" id="metric-accuracy">0%</span>
-                <span class="metric-sub" id="metric-accuracy-sub">Across all student drills</span>
-            </div>
-        </section>
-
-        <!-- Panels -->
-        <div class="panels-grid">
-            <!-- Subject Activity & Referrals -->
-            <div class="panel-card">
-                <div class="panel-title">
-                    <span>Subject Breakdown</span>
-                </div>
-                <div class="stat-row">
-                    <span>📖 Reading & Writing Drills</span>
-                    <span><strong id="stat-rw">0</strong> answered</span>
-                </div>
-                <div class="stat-row">
-                    <span>📐 Math Drills</span>
-                    <span><strong id="stat-math">0</strong> answered</span>
-                </div>
-                <div class="stat-row">
-                    <span>⏭️ Questions Skipped</span>
-                    <span><strong id="stat-skips">0</strong> skips</span>
-                </div>
-
-                <div class="panel-title" style="margin-top: 14px;">
-                    <span>Top Referral Channels</span>
-                </div>
-                <div id="referrals-list" style="display: flex; flex-direction: column; gap: 8px;">
-                    <div class="stat-row">
-                        <span>Direct / Bookmarks</span>
-                        <span><strong>100%</strong></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Live Stream of Recent Activity -->
-            <div class="panel-card">
-                <div class="panel-title">
-                    <span>Real-time Question Feed</span>
-                    <span style="font-size: 11px; color: var(--text-3);" id="feed-status">Auto-updating</span>
-                </div>
-                <div id="events-stream" style="display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto;">
-                    <p style="color: var(--text-3); font-size: 13px; text-align: center; padding: 20px;">Waiting for student activity...</p>
-                </div>
-            </div>
+    <section class="panels-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Section Breakdown</h2>
+        </div>
+        <div class="stat-row">
+          <span>Reading &amp; Writing</span>
+          <span><strong id="stat-rw">0</strong> answers</span>
+        </div>
+        <div class="stat-row">
+          <span>Math</span>
+          <span><strong id="stat-math">0</strong> answers</span>
+        </div>
+        <div class="stat-row">
+          <span>Skipped</span>
+          <span><strong id="stat-skips">0</strong> skips</span>
         </div>
 
-        <!-- Legal & Trademark Disclaimer -->
-        <footer style="margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); text-align: center; font-size: 11px; color: var(--text-3); line-height: 1.6;">
-            <p>
-                <strong>Legal Disclaimer:</strong> SAT® is a trademark registered by the College Board, which was not involved in the production of, and does not endorse, sponsor, or support this platform. OpenBoard is an independent open educational resource.
-            </p>
-        </footer>
-    </div>
+        <div class="panel-head" style="margin-top: 8px;">
+          <h2 class="panel-title">Top Referrers</h2>
+        </div>
+        <div id="referrals-list" style="display: flex; flex-direction: column; gap: 8px;">
+          <div class="stat-row">
+            <span>Direct / Bookmarks</span>
+            <span><strong>100%</strong></span>
+          </div>
+        </div>
+      </div>
 
-    <script>
-        const API_BASE = window.location.pathname.includes('/openboard')
-            ? '/openboard/sat/api'
-            : (window.location.pathname.includes('/sat') ? '/sat/api' : '/api');
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Real-Time Question Feed</h2>
+          <span class="scope-tag" id="feed-status">Auto-updating (8s)</span>
+        </div>
+        <div id="events-stream" class="feed-list">
+          <p class="scope-tag" style="text-align: center; padding: 24px 0;">Waiting for student activity...</p>
+        </div>
+      </div>
+    </section>
 
-        async function fetchAnalytics() {
-            try {
-                const res = await fetch(`${API_BASE}/analytics`);
-                const data = await res.json();
+    <footer class="legal-note">
+      SAT&reg; is a registered trademark of the College Board, which is not affiliated with and does not endorse OpenBoard.
+    </footer>
+  </main>
 
-                document.getElementById('metric-uniques').textContent = Number(data.totalUniqueVisitors || 0).toLocaleString();
-                document.getElementById('metric-views').textContent = Number(data.totalPageViews || 0).toLocaleString();
-                document.getElementById('metric-today-views').textContent = `${data.today?.views || 0} visits today`;
-                document.getElementById('metric-answers').textContent = Number(data.totalQuestionsAnswered || 0).toLocaleString();
-                document.getElementById('metric-today-answers').textContent = `${data.today?.answers || 0} answered today`;
-                document.getElementById('metric-accuracy').textContent = data.accuracy || '0%';
+  <script>
+    const API_BASE = window.location.pathname.includes('/openboard')
+      ? '/openboard/sat/api'
+      : (window.location.pathname.includes('/sat') ? '/sat/api' : '/api');
 
-                document.getElementById('stat-rw').textContent = Number(data.subjectBreakdown?.rw || 0).toLocaleString();
-                document.getElementById('stat-math').textContent = Number(data.subjectBreakdown?.math || 0).toLocaleString();
-                document.getElementById('stat-skips').textContent = Number(data.totalQuestionsSkipped || 0).toLocaleString();
+    async function fetchAnalytics() {
+      try {
+        const res = await fetch(`${API_BASE}/analytics`);
+        const data = await res.json();
 
-                // Referrers
-                const refList = document.getElementById('referrals-list');
-                const refEntries = Object.entries(data.referrers || {});
-                if (refEntries.length > 0) {
-                    refList.innerHTML = '';
-                    refEntries.sort((a, b) => b[1] - a[1]).forEach(([domain, count]) => {
-                        const row = document.createElement('div');
-                        row.className = 'stat-row';
-                        row.innerHTML = `<span>🌐 ${domain}</span><span><strong>${count}</strong> visits</span>`;
-                        refList.appendChild(row);
-                    });
-                }
+        document.getElementById('metric-uniques').textContent = Number(data.totalUniqueVisitors || 0).toLocaleString();
+        document.getElementById('metric-views').textContent = Number(data.totalPageViews || 0).toLocaleString();
+        document.getElementById('metric-today-views').textContent = `${data.today?.views || 0} visits today`;
+        document.getElementById('metric-answers').textContent = Number(data.totalQuestionsAnswered || 0).toLocaleString();
+        document.getElementById('metric-today-answers').textContent = `${data.today?.answers || 0} answered today`;
+        document.getElementById('metric-accuracy').textContent = data.accuracy || '0%';
 
-                // Recent Events
-                const stream = document.getElementById('events-stream');
-                if (data.recentEvents && data.recentEvents.length > 0) {
-                    stream.innerHTML = '';
-                    data.recentEvents.forEach(evt => {
-                        const row = document.createElement('div');
-                        row.className = 'event-item';
-                        
-                        let dotClass = 'skip';
-                        let label = 'Skipped';
-                        if (evt.type === 'answer') {
-                            dotClass = evt.correct ? 'correct' : 'wrong';
-                            label = `${evt.correct ? '✓ Solved' : '✗ Missed'} (${evt.subject === 'rw' ? 'R&W' : 'Math'})`;
-                        }
+        document.getElementById('stat-rw').textContent = Number(data.subjectBreakdown?.rw || 0).toLocaleString();
+        document.getElementById('stat-math').textContent = Number(data.subjectBreakdown?.math || 0).toLocaleString();
+        document.getElementById('stat-skips').textContent = Number(data.totalQuestionsSkipped || 0).toLocaleString();
 
-                        const timeAgo = formatTimeAgo(evt.time);
-                        row.innerHTML = `
-                            <div class="event-left">
-                                <span class="badge-dot ${dotClass}"></span>
-                                <span>${label}</span>
-                            </div>
-                            <span class="event-time">${timeAgo}</span>
-                        `;
-                        stream.appendChild(row);
-                    });
-                }
-            } catch (err) {
-                console.error('Failed to load analytics', err);
+        const refList = document.getElementById('referrals-list');
+        const refEntries = Object.entries(data.referrers || {});
+        if (refEntries.length > 0) {
+          refList.innerHTML = '';
+          refEntries.sort((a, b) => b[1] - a[1]).forEach(([domain, count]) => {
+            const row = document.createElement('div');
+            row.className = 'stat-row';
+            row.innerHTML = `<span>${domain}</span><span><strong>${count}</strong> visits</span>`;
+            refList.appendChild(row);
+          });
+        }
+
+        const stream = document.getElementById('events-stream');
+        if (data.recentEvents && data.recentEvents.length > 0) {
+          stream.innerHTML = '';
+          data.recentEvents.forEach(evt => {
+            const row = document.createElement('div');
+            row.className = 'event-item';
+            let dotClass = 'skip';
+            let label = 'Skipped';
+            if (evt.type === 'answer') {
+              dotClass = evt.correct ? 'correct' : 'wrong';
+              label = `${evt.correct ? 'Solved' : 'Missed'} (${evt.subject === 'rw' ? 'R&W' : 'Math'})`;
             }
+            row.innerHTML = `
+              <div class="event-left">
+                <span class="badge-dot ${dotClass}"></span>
+                <span>${label}</span>
+              </div>
+              <span class="event-time">${formatTimeAgo(evt.time)}</span>
+            `;
+            stream.appendChild(row);
+          });
         }
+      } catch (err) {
+        console.error('Failed to load analytics', err);
+      }
+    }
 
-        function formatTimeAgo(ts) {
-            if (!ts) return 'just now';
-            const diff = Math.floor((Date.now() - ts) / 1000);
-            if (diff < 5) return 'just now';
-            if (diff < 60) return `${diff}s ago`;
-            if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-            return `${Math.floor(diff / 3600)}h ago`;
-        }
+    function formatTimeAgo(ts) {
+      if (!ts) return 'just now';
+      const diff = Math.floor((Date.now() - ts) / 1000);
+      if (diff < 5) return 'just now';
+      if (diff < 60) return `${diff}s ago`;
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      return `${Math.floor(diff / 3600)}h ago`;
+    }
 
-        document.getElementById('btn-refresh').addEventListener('click', fetchAnalytics);
-
-        fetchAnalytics();
-        setInterval(fetchAnalytics, 8000);
-    </script>
+    document.getElementById('btn-refresh').addEventListener('click', fetchAnalytics);
+    fetchAnalytics();
+    setInterval(fetchAnalytics, 8000);
+  </script>
 </body>
 </html>
