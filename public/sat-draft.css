@@ -2080,3 +2080,153 @@ a {
   font-size: 13px;
   font-weight: 700;
 }
+
+/* Smooth Practice Test Launcher Modal Redesign */
+@keyframes ob-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ob-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-backdrop:not(.hidden) .modal-card {
+  animation: ob-modal-in 0.22s var(--ease);
+}
+
+.launcher-tab-panel {
+  display: none;
+}
+
+.launcher-tab-panel.active {
+  display: block;
+  animation: ob-tab-in 0.2s var(--ease);
+}
+
+.launcher-tab {
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+.launcher-tab:hover {
+  border-color: var(--muted);
+}
+
+.test-preset-card {
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.test-preset-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--muted);
+}
+
+.preset-badge--highlight {
+  background-color: rgba(24, 188, 66, 0.22);
+  color: #4ade80;
+  border: 1px solid rgba(24, 188, 66, 0.35);
+}
+
+.preset-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-light);
+}
+
+.preset-tags {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 0 4px;
+}
+
+.preset-tags li::before {
+  content: "✓ ";
+  color: var(--accent-light);
+  font-weight: 800;
+}
+
+.btn-start-preset {
+  width: 100%;
+  height: 44px;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid #129935;
+  border-bottom: 3px solid #129935;
+  transition: transform 0.15s var(--ease), filter 0.15s var(--ease);
+}
+
+.btn-start-preset:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.custom-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.custom-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.custom-field select,
+.custom-input-row input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.custom-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.custom-field-hint {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.quick-pill.active {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.custom-test-pacing-note {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
