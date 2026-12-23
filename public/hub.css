@@ -542,68 +542,82 @@ button:focus-visible {
   color: var(--accent-ink);
 }
 
-/* Section 3: CTA — Question at both edges */
+/* Section 3: Clean Top-to-Bottom CTA Band */
 .cta-band {
-  min-height: 76svh;
   background-color: var(--field-1);
   color: var(--field-1-ink);
-  padding: 40px var(--margin);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  text-align: center;
+  padding: 72px var(--margin);
+  border-top: 1px solid rgba(25, 25, 23, 0.14);
 }
 
-.cta-question-line {
-  font-size: clamp(64px, 10vw, 152px);
+.cta-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.cta-eyebrow {
+  font-size: 12px;
   font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--field-1-ink);
+  opacity: 0.72;
+}
+
+.cta-title {
+  font-size: clamp(36px, 5.5vw, 68px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   color: var(--field-1-ink);
 }
 
-.cta-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 32px 0;
+.cta-sub {
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--field-1-ink);
+  opacity: 0.85;
 }
 
-.cta-buttons {
+.cta-actions {
   display: flex;
-  align-items: center;
-  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .cta-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 196px;
-  height: 56px;
-  padding: 0 24px;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  transition: transform 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
+}
+
+.cta-btn--primary {
   background-color: var(--field-1-ink);
-  color: var(--bg);
-  font-size: 18px;
-  font-weight: 500;
-  transition: transform 0.18s var(--ease-out);
+  color: var(--field-1);
+}
+
+.cta-btn--secondary {
+  background-color: transparent;
+  color: var(--field-1-ink);
+  border: 2px solid var(--field-1-ink);
 }
 
 .cta-btn:hover {
   transform: translateY(-2px);
-}
-
-.cta-or {
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--field-1-ink);
-}
-
-.cta-note {
-  font-size: 16px;
-  color: var(--field-1-ink);
 }
 
 /* Footer — Name first, places under it */

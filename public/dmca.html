@@ -11,29 +11,30 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #0a0a0f;
-            --surface: rgba(255, 255, 255, 0.04);
-            --surface-hover: rgba(255, 255, 255, 0.08);
-            --border: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(255, 255, 255, 0.16);
-            --text: #f0f0f5;
-            --text-muted: #9b9bb5;
-            --text-dim: #6b6b85;
-            --accent: #7c6efc;
-            --accent-glow: rgba(124, 110, 252, 0.35);
-            --accent-light: #a78bfa;
-            --accent-subtle: rgba(124, 110, 252, 0.12);
-            --green: #22c55e;
-            --radius-md: 12px;
-            --radius-lg: 18px;
+            --bg: #111110;
+            --surface: #191917;
+            --surface-hover: #22221f;
+            --border: #2c2b27;
+            --border-hover: #3a3832;
+            --text: #e6e0d2;
+            --text-muted: #a8a296;
+            --text-dim: #7d786d;
+            --accent: #18bc42;
+            --accent-glow: rgba(24, 188, 66, 0.25);
+            --accent-light: #4ade80;
+            --accent-subtle: rgba(24, 188, 66, 0.12);
+            --green: #18bc42;
+            --radius-md: 10px;
+            --radius-lg: 14px;
             --radius-pill: 100px;
-            --font: 'Inter', system-ui, -apple-system, sans-serif;
+            --font: 'Cabinet Grotesk', system-ui, -apple-system, sans-serif;
             --mono: 'JetBrains Mono', monospace;
-            --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -50,10 +51,6 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(124, 110, 252, 0.08) 0%, transparent 65%),
-                radial-gradient(circle at 100% 100%, rgba(79, 70, 229, 0.05) 0%, transparent 50%);
-            background-attachment: fixed;
         }
 
         /* Header */
@@ -63,8 +60,8 @@
             justify-content: space-between;
             padding: 18px 36px;
             border-bottom: 1px solid var(--border);
-            background: rgba(10, 10, 15, 0.7);
-            backdrop-filter: blur(20px);
+            background: rgba(17, 17, 16, 0.9);
+            backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -81,22 +78,21 @@
         .brand-icon {
             width: 36px;
             height: 36px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #7c6efc 0%, #4f46e5 100%);
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border-hover);
+            color: var(--text);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.15rem;
-            box-shadow: 0 4px 16px var(--accent-glow);
         }
 
         .brand-text {
             font-size: 1.25rem;
             font-weight: 800;
             letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #ffffff 40%, #c4b5fd 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text);
         }
 
         .header-actions {
