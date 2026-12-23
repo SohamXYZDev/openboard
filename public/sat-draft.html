@@ -117,7 +117,7 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="sat-draft.css?v=8">
+  <link rel="stylesheet" href="sat-draft.css?v=9">
   <script>
     (function () {
       const origFetch = window.fetch;
@@ -838,6 +838,11 @@
                             <span class="slider"></span>
                             <span class="switch-text"> Exclude Bluebook Tests</span>
                         </label>
+                    </div>
+
+                    <div class="drawer-quick-links">
+                        <button type="button" class="drawer-quick-btn" id="btn-drawer-history" onclick="document.getElementById('mobile-filter-drawer')?.classList.add('hidden'); document.getElementById('btn-history')?.click();">Practice History</button>
+                        <button type="button" class="drawer-quick-btn" id="btn-drawer-bookmarks" onclick="document.getElementById('mobile-filter-drawer')?.classList.add('hidden'); document.getElementById('btn-bookmarks')?.click();">Saved Questions</button>
                     </div>
 
                     <button class="btn btn-primary drawer-btn-apply" id="btn-apply-drawer">Apply & Continue</button>

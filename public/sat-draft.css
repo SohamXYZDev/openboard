@@ -2012,3 +2012,71 @@ a {
   text-align: center;
   padding: 24px 12px;
 }
+
+/* SPR (Free Response) Tools & Bookmark Active States */
+.spr-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.spr-label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.spr-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.spr-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.spr-tool-btn:hover {
+  background-color: #2b2a26;
+  border-color: var(--muted);
+}
+
+.mobile-taskbar-btn.active,
+#btn-toggle-bookmark.active {
+  border-color: #f59e0b;
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
+
+.drawer-quick-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.drawer-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
