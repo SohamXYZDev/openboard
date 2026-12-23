@@ -63,7 +63,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/openboard/hub.css?v=4" />
+  <link rel="stylesheet" href="/openboard/hub.css?v=5" />
 </head>
 <body>
   <header class="hub-header" id="top">
@@ -73,14 +73,21 @@
       <a href="#showcase">Tools</a>
       <a href="https://sohamxyz.com" target="_blank" rel="noopener noreferrer">SohamXYZ</a>
     </nav>
-    <a href="/openboard/sat" class="btn-header">Launch SAT</a>
+    <a href="/openboard/sat" class="btn-header">Launch OpenBoard</a>
   </header>
 
   <main>
     <section class="hero" aria-label="Introduction">
       <div class="hero-support">
-        <p>3,770+ official Digital SAT questions, embedded Desmos graphing, and instant rationales. Engineered to load fast on any hardware.</p>
-        <a href="/openboard/sat" class="btn-primary">Launch Digital SAT</a>
+        <p>Open-source, hardware-agnostic exam engine built to load under 100ms. Practice 3,770+ Digital SAT items free — with AP &amp; ACT modules coming next.</p>
+        <div class="hero-launch-group">
+          <select id="hero-exam-select" class="hero-exam-select" aria-label="Select exam">
+            <option value="/openboard/sat" selected>Digital SAT (Live)</option>
+            <option value="#exams">AP Exams (Soon)</option>
+            <option value="#exams">ACT (Soon)</option>
+          </select>
+          <a href="/openboard/sat" id="btn-hero-launch" class="btn-primary">Launch OpenBoard</a>
+        </div>
       </div>
 
       <h1 class="hero-statement">
@@ -333,6 +340,14 @@
           }
         });
       });
+      const examSelect = document.getElementById('hero-exam-select');
+      const heroLaunch = document.getElementById('btn-hero-launch');
+      if (examSelect && heroLaunch) {
+        examSelect.addEventListener('change', () => {
+          heroLaunch.setAttribute('href', examSelect.value);
+          heroLaunch.textContent = examSelect.value === '#exams' ? 'View Roadmap' : 'Launch OpenBoard';
+        });
+      }
     })();
   </script>
 </body>
