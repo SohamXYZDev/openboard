@@ -4,13 +4,16 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
-[![Status](https://img.shields.io/badge/Status-Active%20Development-purple.svg)](https://sohamxyz.com/openboard)
+[![Status](https://img.shields.io/badge/Status-Active%20Development-purple.svg)](https://www.sohamxyz.com/openboard)
 [![Open Source](https://img.shields.io/badge/Open%20Source-100%25%20Free-orange.svg)](https://github.com/SohamXYZDev/openboard)
 
-🌐 **Live Platform Hub:** [sohamxyz.com/openboard](https://sohamxyz.com/openboard)  
-🎯 **Digital SAT® Practice Module (Live):** [sohamxyz.com/openboard/sat](https://sohamxyz.com/openboard/sat)
+🌐 **Live Platform Hub:** [sohamxyz.com/openboard](https://www.sohamxyz.com/openboard)  
+🎯 **Digital SAT® Practice Module (Live):** [sohamxyz.com/openboard/sat](https://www.sohamxyz.com/openboard/sat)
 
 ---
+
+
+- **Daily 5-Question SAT Challenge:** [Launch today's deterministic 8-minute set](https://www.sohamxyz.com/openboard/sat/?mode=test&preset=daily) with spoiler-free share grids.
 
 ## 📖 About OpenBoard
 
@@ -171,7 +174,7 @@ openboard/
 - **DMCA Takedown Compliance (17 U.S.C. § 512):** OpenBoard strictly respects the intellectual property rights of copyright holders. If you are a copyright owner or authorized agent (e.g., College Board, ACT, Inc., ETS) and wish to request removal of any material rendered on OpenBoard, please contact our designated agent:
   - **Designated Agent:** Soham Mitra
   - **Email:** [`soham@sohamxyz.com`](mailto:soham@sohamxyz.com?subject=DMCA%20Notice%20-%20OpenBoard)
-  - **Full Policy:** [sohamxyz.com/openboard/dmca](https://sohamxyz.com/openboard/dmca)
+  - **Full Policy:** [sohamxyz.com/openboard/dmca](https://www.sohamxyz.com/openboard/dmca)
   - **Resolution Time:** We review and remove contested items within **24 business hours**.
 - **Intellectual Property & Trademarks:** All official test questions, passages, answer options, and scoring rationales are the copyrighted property of their respective test makers. *SAT® and AP® are registered trademarks of the College Board, which was not involved in the production of, and does not endorse or sponsor, this project. ACT® is a registered trademark of ACT, Inc. GRE® is a registered trademark of ETS. Desmos is a registered trademark of Desmos Studio PBC.*
 
